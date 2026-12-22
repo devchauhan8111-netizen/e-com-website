@@ -3,7 +3,7 @@ import { MotionConfig } from "motion/react";
 import { usePathname } from "next/navigation";
 import { products } from "@/lib/demo-data";
 import { createContext, useContext, useEffect, useState } from "react";
-export type Site = { headline: string; notice: string; items: Record<string, { name: string; price: number; hidden: boolean }>; views: Record<string, number>; adds: Record<string, number> };
+export type Site = { headline: string; notice: string; items: Partial<Record<string, { name: string; price: number; hidden: boolean }>>; views: Record<string, number>; adds: Record<string, number> };
 const initial: Site = { headline: "Clothes that outlast the season", notice: "Demo store: products and prices are sample data", items: {}, views: {}, adds: {} };
 type Shop = { site: Site; items: ((typeof products)[number] & { hidden: boolean })[]; edit(p: Partial<Site>): void; cart: string[]; wish: string[]; add(id: string): void; toggle(id: string): void };
 const Ctx = createContext<Shop | null>(null);
