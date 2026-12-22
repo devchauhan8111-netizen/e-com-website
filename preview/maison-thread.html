@@ -29,24 +29,31 @@ input{font:inherit;padding:11px;width:100%;max-width:440px;background:var(--card
 .line{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--sand);padding:12px 0}
 footer{background:#49382E;color:#F4EFE7;padding:36px 20px}
 </style></head><body>
-<header><a class="logo" href="#home">MAISON &amp; THREAD</a><a href="#men">Men</a><a href="#women">Women</a><a href="#new">New Arrivals</a><a href="#search">Search</a><a href="#wishlist">Wishlist <b id="wc"></b></a><a href="#cart">Cart <b id="cc"></b></a></header>
+<header><a class="logo" href="#home">MAISON &amp; THREAD</a><a href="#men">Men</a><a href="#women">Women</a><a href="#new">New Arrivals</a><a href="#search">Search</a><a href="#dashboard">Dashboard</a><a href="#wishlist">Wishlist <b id="wc"></b></a><a href="#cart">Cart <b id="cc"></b></a></header>
 <main id="app"></main>
 <footer><h2>Timeless fashion. Modern living.</h2>Preview with sample products. No real orders or payments.</footer>
 <script>
 const P=[["Linen Resort Shirt","men","top",1899,"#c8ad8a","beige",1],["Oxford Cotton Shirt","men","top",1699,"#8fa3b8","blue formal",0],["Tailored Trousers","men","pants",2799,"#3d3b39","charcoal formal",0],["Indigo Straight Jeans","men","pants",2299,"#3c4d6b","blue casual",1],["Pleated Midi Dress","women","dress",3299,"#8a5a48","brown party",1],["Chanderi Kurta Set","women","dress",3999,"#c9a46a","gold ethnic",0],["Silk Blend Top","women","top",1499,"#d9c3b0","beige formal",1],["Structured Tote","women","bag",3499,"#6b4c38","brown handbag",0]].map((a,id)=>({id,n:a[0],g:a[1],s:a[2],p:a[3],c:a[4],t:a[5],nw:a[6]}));
 let S={cart:[],wish:[]},size="M",code="";
 try{S=JSON.parse(localStorage.mt)||S}catch(e){}
+let D={title:"Clothes that outlast the season",note:"",items:{},views:{},adds:{}};
+try{D={...D,...JSON.parse(localStorage.mtd)}}catch(e){}
+P.forEach(p=>Object.assign(p,D.items[p.id]));
+const keep=()=>{try{localStorage.mtd=JSON.stringify(D)}catch(e){}},clean=s=>s.replace(/[<>"&]/g,"");
+function dash(){const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+return sec("Dashboard",`<p>Changes and stats are saved in this browser only.</p><h3>Stats</h3><p>Page views: ${sum(D.views)} · Added to cart: ${sum(D.adds)} · In wishlist: ${S.wish.length}</p>${Object.entries(D.views).map(([k,v])=>`<div class="line"><span>${clean(k)}</span><span>${v} views</span></div>`).join("")}<h3>Edit homepage</h3><p><label>Headline<br><input id="dt" value="${D.title}"></label></p><p><label>Announcement<br><input id="dn" value="${D.note}"></label></p><h3>Edit products</h3>${P.map(p=>`<div class="line"><input aria-label="Name" id="n${p.id}" value="${p.n}"><input aria-label="Price" type="number" min="1" id="v${p.id}" value="${p.p}"><label><input type="checkbox" style="width:auto" id="h${p.id}" ${p.h?"checked":""}> Hide</label><span>${D.adds[p.id]||0} cart adds</span></div>`).join("")}<p><button class="btn" data-save="1">Save changes</button> <span id="ok" role="status"></span></p>`)}
 const $=id=>document.getElementById(id),inr=n=>"₹"+n.toLocaleString("en-IN");
 const pic=(p,h)=>`<a class="pic" ${h?`href="#p-${p.id}"`:""} aria-label="${p.n}"><i class="${p.s}" style="background:${p.c}"></i></a>`;
 const heart=p=>`<button class="btn" data-w="${p.id}">${S.wish.includes(p.id)?"♥ Saved":"♡ Save"}</button>`;
-const grid=l=>l.length?`<div class="grid">${l.map(p=>`<div>${pic(p,1)}<h3>${p.n}</h3><p>${inr(p.p)}</p>${heart(p)}</div>`).join("")}</div>`:`<p>Nothing here yet. <a href="#new"><u>See new arrivals</u></a></p>`;
+const grid=l=>(l=l.filter(p=>!p.h)).length?`<div class="grid">${l.map(p=>`<div>${pic(p,1)}<h3>${p.n}</h3><p>${inr(p.p)}</p>${heart(p)}</div>`).join("")}</div>`:`<p>Nothing here yet. <a href="#new"><u>See new arrivals</u></a></p>`;
 const sec=(h,b)=>`<section class="wrap"><h2>${h}</h2>${b}</section>`;
 function find(q){const m=q.toLowerCase().match(/under\D*([\d,]+)/),max=m?+m[1].replace(/,/g,""):1e9;
 const w=q.toLowerCase().replace(/under.*/,"").split(/\s+/).filter(x=>x&&!["show","me","a","in"].includes(x)).map(x=>x.replace(/s$/,""));
 return P.filter(p=>p.p<=max&&w.every(x=>(p.n+" "+p.t+" "+p.g).toLowerCase().split(" ").some(y=>y.startsWith(x))))}
 function view(){const h=location.hash.slice(1)||"home",a=$("app");
 $("wc").textContent=S.wish.length;$("cc").textContent=S.cart.length;
-if(h==="home")a.innerHTML=`<div class="hero"><h1>Clothes that outlast the season</h1><div class="stitch"></div><a class="btn" href="#men">Shop Men</a><a class="btn" href="#women">Shop Women</a></div>`+sec("New arrivals",grid(P.filter(p=>p.nw)))+sec("Trending",grid(P.filter(p=>!p.nw)));
+if(h==="dashboard"){a.innerHTML=dash();return}
+if(h==="home")a.innerHTML=`<div class="hero"><p>${D.note}</p><h1>${D.title}</h1><div class="stitch"></div><a class="btn" href="#men">Shop Men</a><a class="btn" href="#women">Shop Women</a></div>`+sec("New arrivals",grid(P.filter(p=>p.nw)))+sec("Trending",grid(P.filter(p=>!p.nw)));
 else if(h==="men"||h==="women")a.innerHTML=sec(h==="men"?"Men":"Women",grid(P.filter(p=>p.g===h)));
 else if(h==="new")a.innerHTML=sec("New arrivals",grid(P.filter(p=>p.nw)));
 else if(h==="wishlist")a.innerHTML=sec("Your wishlist",grid(P.filter(p=>S.wish.includes(p.id))));
@@ -56,10 +63,13 @@ else{const sub=S.cart.reduce((t,c)=>t+P[c.id].p,0),off=code==="WELCOME10"?Math.r
 a.innerHTML=sec("Your cart",S.cart.length?S.cart.map((c,i)=>`<div class="line"><span>${P[c.id].n}, ${c.size}</span><span>${inr(P[c.id].p)} <button class="btn" data-r="${i}">Remove</button></span></div>`).join("")+`<p>${ship?`Add ${inr(2999-sub)} more for free shipping`:"You have free shipping"}</p><input id="cp" aria-label="Coupon code" placeholder="Coupon: WELCOME10" value="${code}"> <button class="btn" data-c="1">Apply</button><p>Subtotal ${inr(sub)}<br>Discount ${inr(off)}<br>Shipping ${inr(ship)}</p><h3>Total ${inr(sub-off+ship)}</h3><p>Checkout and payment aren’t part of this preview.</p>`:`<p>Your cart is empty. <a href="#new"><u>See new arrivals</u></a></p>`)}}
 function save(){try{localStorage.mt=JSON.stringify(S)}catch(e){}}
 $("app").onclick=e=>{const d=e.target.dataset;
+if(d.a){D.adds[d.a]=(D.adds[d.a]||0)+1;keep()}
+if(d.save){D.title=clean($("dt").value);D.note=clean($("dn").value);P.forEach(p=>{const x={n:clean($("n"+p.id).value)||p.n,p:Math.max(1,+$("v"+p.id).value||p.p),h:$("h"+p.id).checked};Object.assign(p,x);D.items[p.id]=x});keep();$("ok").textContent="Changes saved";return}
 if(d.w){const i=+d.w;S.wish=S.wish.includes(i)?S.wish.filter(x=>x!==i):[...S.wish,i];e.target.textContent=S.wish.includes(i)?"♥ Saved":"♡ Save";$("wc").textContent=S.wish.length;save();if(location.hash==="#wishlist")view()}
 else if(d.s){size=d.s;view()}
 else if(d.a){const i=+d.a,sz=P[i].s==="bag"?"One size":size==="One size"?"M":size;S.cart.push({id:i,size:sz});save();$("cc").textContent=S.cart.length;$("ok").textContent=`Added to cart, size ${sz}`}
 else if(d.r){S.cart.splice(+d.r,1);save();view()}
 else if(d.c){code=$("cp").value.trim().toUpperCase();view()}};
-onhashchange=()=>{size="M";view();scrollTo(0,0)};view();
+const hit=()=>{const k=location.hash.slice(1)||"home";if(k!=="dashboard"){D.views[k]=(D.views[k]||0)+1;keep()}};
+onhashchange=()=>{size="M";hit();view();scrollTo(0,0)};hit();view();
 </script></body></html>

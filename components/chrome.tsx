@@ -3,11 +3,11 @@ import Link from "next/link";
 import { useState } from "react";
 import { useShop } from "./providers";
 export function Header() {
-  const { cart, wish } = useShop();
+  const { cart, wish, site } = useShop();
   const [open, setOpen] = useState(false);
-  const links = [["Home","/"],["Men","/men"],["Women","/women"],["New Arrivals","/new-arrivals"],["Collections","/collections"],["Search","/search"],[`Wishlist (${wish.length})`,"/wishlist"],["Account","/login"],[`Cart (${cart.length})`,"/cart"]];
+  const links = [["Home","/"],["Men","/men"],["Women","/women"],["New Arrivals","/new-arrivals"],["Collections","/collections"],["Search","/search"],[`Wishlist (${wish.length})`,"/wishlist"],["Dashboard","/dashboard"],["Account","/login"],[`Cart (${cart.length})`,"/cart"]];
   return <header className="sticky top-0 z-20 bg-ivory border-b border-sand">
-    <p className="bg-espresso text-ivory text-center text-sm py-2">Demo store: products and prices are sample data</p>
+    <p className="bg-espresso text-ivory text-center text-sm py-2">{site.notice}</p>
     <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
       <Link href="/" className="font-serif text-2xl">MAISON &amp; THREAD</Link>
       <button className="xl:hidden" aria-expanded={open} onClick={() => setOpen(!open)}>Menu</button>
