@@ -1,8 +1,0 @@
-@import "tailwindcss";
-@theme{--color-ivory:#F4EFE7;--color-sand:#D8C7B2;--color-espresso:#49382E;--color-charcoal:#242321;--color-mist:#EAE7E1;--font-serif:"Playfair Display",Georgia,serif;--font-sans:"Inter",system-ui,sans-serif}
-body{background:var(--color-ivory);color:var(--color-charcoal);font-family:var(--font-sans)}
-h1,h2,h3{font-family:var(--font-serif)}
-:focus-visible{outline:2px solid var(--color-espresso);outline-offset:3px}
-.stitch{border-top:2px dashed var(--color-sand)}
-.btn{display:inline-block;padding:.85rem 1.8rem;border:1px solid currentColor;transition:background .25s}
-.btn:hover{background:var(--color-sand);color:var(--color-charcoal)}
