@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MAISON &amp; THREAD</title>
+<meta name="claude:search" content="Clickable preview of a fashion clothing store with sample products. Browse men's and women's pieces, search by colour or price, save to a wishlist and fill a cart. Ivory and espresso editorial look.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#F4EFE7;--card:#EAE7E1;--ink:#242321;--sand:#D8C7B2;--deep:#49382E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#242321;--card:#33302d;--ink:#F4EFE7;--sand:#6b5d4e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#242321;--card:#33302d;--ink:#F4EFE7;--sand:#6b5d4e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.15}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--sand);z-index:2;padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.logo{font:24px "Playfair Display",Georgia,serif;margin-right:auto}
+.wrap{padding:36px 20px}
+.hero{background:#49382E;color:#F4EFE7;padding:80px 20px}.hero h1{font-size:clamp(42px,8vw,96px);max-width:12em;margin:0}
+.stitch{border-top:2px dashed #D8C7B2;margin:28px 0}
+.btn{display:inline-block;border:1px solid currentColor;background:none;color:inherit;font:inherit;padding:11px 22px;cursor:pointer;margin:0 8px 8px 0;transition:.2s}
+.btn:hover,.btn.on{background:#D8C7B2;color:#242321}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px}
+.pic{aspect-ratio:3/4;background:var(--card);position:relative;overflow:hidden;display:block}
+.pic i{position:absolute;inset:18% 20%;transition:transform .3s}.pic:hover i{transform:scale(1.07)}
+.top{clip-path:polygon(30% 0,70% 0,100% 18%,88% 38%,76% 30%,76% 100%,24% 100%,24% 30%,12% 38%,0 18%)}
+.dress{clip-path:polygon(34% 0,66% 0,62% 34%,95% 100%,5% 100%,38% 34%)}
+.pants{clip-path:polygon(22% 0,78% 0,86% 100%,58% 100%,50% 30%,42% 100%,14% 100%)}
+.bag{clip-path:polygon(28% 42%,32% 20%,68% 20%,72% 42%,94% 42%,88% 90%,12% 90%,6% 42%,36% 42%,40% 28%,60% 28%,64% 42%)}
+input{font:inherit;padding:11px;width:100%;max-width:440px;background:var(--card);color:var(--ink);border:1px solid var(--sand)}
+.line{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--sand);padding:12px 0}
+footer{background:#49382E;color:#F4EFE7;padding:36px 20px}
+</style></head><body>
+<header><a class="logo" href="#home">MAISON &amp; THREAD</a><a href="#men">Men</a><a href="#women">Women</a><a href="#new">New Arrivals</a><a href="#search">Search</a><a href="#wishlist">Wishlist <b id="wc"></b></a><a href="#cart">Cart <b id="cc"></b></a></header>
+<main id="app"></main>
+<footer><h2>Timeless fashion. Modern living.</h2>Preview with sample products. No real orders or payments.</footer>
+<script>
+const P=[["Linen Resort Shirt","men","top",1899,"#c8ad8a","beige",1],["Oxford Cotton Shirt","men","top",1699,"#8fa3b8","blue formal",0],["Tailored Trousers","men","pants",2799,"#3d3b39","charcoal formal",0],["Indigo Straight Jeans","men","pants",2299,"#3c4d6b","blue casual",1],["Pleated Midi Dress","women","dress",3299,"#8a5a48","brown party",1],["Chanderi Kurta Set","women","dress",3999,"#c9a46a","gold ethnic",0],["Silk Blend Top","women","top",1499,"#d9c3b0","beige formal",1],["Structured Tote","women","bag",3499,"#6b4c38","brown handbag",0]].map((a,id)=>({id,n:a[0],g:a[1],s:a[2],p:a[3],c:a[4],t:a[5],nw:a[6]}));
+let S={cart:[],wish:[]},size="M",code="";
+try{S=JSON.parse(localStorage.mt)||S}catch(e){}
+const $=id=>document.getElementById(id),inr=n=>"₹"+n.toLocaleString("en-IN");
+const pic=(p,h)=>`<a class="pic" ${h?`href="#p-${p.id}"`:""} aria-label="${p.n}"><i class="${p.s}" style="background:${p.c}"></i></a>`;
+const heart=p=>`<button class="btn" data-w="${p.id}">${S.wish.includes(p.id)?"♥ Saved":"♡ Save"}</button>`;
+const grid=l=>l.length?`<div class="grid">${l.map(p=>`<div>${pic(p,1)}<h3>${p.n}</h3><p>${inr(p.p)}</p>${heart(p)}</div>`).join("")}</div>`:`<p>Nothing here yet. <a href="#new"><u>See new arrivals</u></a></p>`;
+const sec=(h,b)=>`<section class="wrap"><h2>${h}</h2>${b}</section>`;
+function find(q){const m=q.toLowerCase().match(/under\D*([\d,]+)/),max=m?+m[1].replace(/,/g,""):1e9;
+const w=q.toLowerCase().replace(/under.*/,"").split(/\s+/).filter(x=>x&&!["show","me","a","in"].includes(x)).map(x=>x.replace(/s$/,""));
+return P.filter(p=>p.p<=max&&w.every(x=>(p.n+" "+p.t+" "+p.g).toLowerCase().split(" ").some(y=>y.startsWith(x))))}
+function view(){const h=location.hash.slice(1)||"home",a=$("app");
+$("wc").textContent=S.wish.length;$("cc").textContent=S.cart.length;
+if(h==="home")a.innerHTML=`<div class="hero"><h1>Clothes that outlast the season</h1><div class="stitch"></div><a class="btn" href="#men">Shop Men</a><a class="btn" href="#women">Shop Women</a></div>`+sec("New arrivals",grid(P.filter(p=>p.nw)))+sec("Trending",grid(P.filter(p=>!p.nw)));
+else if(h==="men"||h==="women")a.innerHTML=sec(h==="men"?"Men":"Women",grid(P.filter(p=>p.g===h)));
+else if(h==="new")a.innerHTML=sec("New arrivals",grid(P.filter(p=>p.nw)));
+else if(h==="wishlist")a.innerHTML=sec("Your wishlist",grid(P.filter(p=>S.wish.includes(p.id))));
+else if(h==="search"){a.innerHTML=sec("Search",`<input id="q" aria-label="Search products" placeholder="Try: beige formal shirts under 2000"><div id="r" style="margin-top:20px">${grid(P)}</div>`);$("q").oninput=e=>$("r").innerHTML=grid(find(e.target.value))}
+else if(h.startsWith("p-")&&P[h.slice(2)]){const p=P[h.slice(2)];a.innerHTML=`<section class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:900px">${pic(p)}<div><h1>${p.n}</h1><p>${inr(p.p)}</p><p>${(p.s==="bag"?["One size"]:["S","M","L","XL"]).map(s=>`<button class="btn ${s===size?"on":""}" data-s="${s}">${s}</button>`).join("")}</p><button class="btn" data-a="${p.id}">Add to cart</button>${heart(p)}<p id="ok" role="status"></p></div></section>`}
+else{const sub=S.cart.reduce((t,c)=>t+P[c.id].p,0),off=code==="WELCOME10"?Math.round(sub/10):0,ship=sub>=2999?0:99;
+a.innerHTML=sec("Your cart",S.cart.length?S.cart.map((c,i)=>`<div class="line"><span>${P[c.id].n}, ${c.size}</span><span>${inr(P[c.id].p)} <button class="btn" data-r="${i}">Remove</button></span></div>`).join("")+`<p>${ship?`Add ${inr(2999-sub)} more for free shipping`:"You have free shipping"}</p><input id="cp" aria-label="Coupon code" placeholder="Coupon: WELCOME10" value="${code}"> <button class="btn" data-c="1">Apply</button><p>Subtotal ${inr(sub)}<br>Discount ${inr(off)}<br>Shipping ${inr(ship)}</p><h3>Total ${inr(sub-off+ship)}</h3><p>Checkout and payment aren’t part of this preview.</p>`:`<p>Your cart is empty. <a href="#new"><u>See new arrivals</u></a></p>`)}}
+function save(){try{localStorage.mt=JSON.stringify(S)}catch(e){}}
+$("app").onclick=e=>{const d=e.target.dataset;
+if(d.w){const i=+d.w;S.wish=S.wish.includes(i)?S.wish.filter(x=>x!==i):[...S.wish,i];e.target.textContent=S.wish.includes(i)?"♥ Saved":"♡ Save";$("wc").textContent=S.wish.length;save();if(location.hash==="#wishlist")view()}
+else if(d.s){size=d.s;view()}
+else if(d.a){const i=+d.a,sz=P[i].s==="bag"?"One size":size==="One size"?"M":size;S.cart.push({id:i,size:sz});save();$("cc").textContent=S.cart.length;$("ok").textContent=`Added to cart, size ${sz}`}
+else if(d.r){S.cart.splice(+d.r,1);save();view()}
+else if(d.c){code=$("cp").value.trim().toUpperCase();view()}};
+onhashchange=()=>{size="M";view();scrollTo(0,0)};view();
+</script></body></html>
